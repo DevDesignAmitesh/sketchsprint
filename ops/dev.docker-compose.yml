@@ -1,0 +1,19 @@
+services:
+
+  client:
+    build:
+      context: ..
+      dockerfile: ./ops/client.dockerfile
+    ports:
+      - 3000:3000
+    environment:
+      - NEXT_PUBLIC_FRONTEND_URL=http://localhost:3000
+
+  ws:
+    build:
+      context: ..
+      dockerfile: ./ops/ws.dockerfile
+    ports:
+      - 8080:8080
+    environment:
+      PORT: 8080
