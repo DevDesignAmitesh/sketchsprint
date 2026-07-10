@@ -27,7 +27,7 @@ Most "clone" projects fake the hard part. This one doesn't: there's no Socket.IO
 ## Architecture
  
 <!-- Add your architecture diagram here -->
-![alt text](https://github.com/devdesignamitesh/skribbl/blob/dev/architecture.png?raw=true)
+![architecture](achitecture.png)
 
 ## Project Structure
  
