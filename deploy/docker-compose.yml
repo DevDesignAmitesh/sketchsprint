@@ -1,0 +1,35 @@
+# Production compose for the skribbl ws-backend. Uses the images CI pushes to Docker Hub;
+# nothing is built here. Lives on the VM at ~/skribbl (or the VM_APP_DIR repo variable).
+#
+# No host ports: the shared Caddy stack (~/caddy) owns 80/443 and proxies
+# wss://skribbl-be.amitesh.work → skribbl-ws:8080 over the external "proxy" network.
+# Start ~/caddy first: it creates that network.
+#
+#   docker compose up -d        # start / update
+#   docker compose logs -f ws   # follow logs
+#
+# Rollback: set WS_IMAGE_TAG in .env to an older 7-char commit sha, then `docker compose up -d`.
+name: skribbl
+
+services:
+  ws:
+    image: amitesh252/skribbl-be:${WS_IMAGE_TAG:-latest}
+    container_name: skribbl-ws
+    environment:
+      PORT: ${PORT:-8080}
+    expose:
+      - "${PORT:-8080}"
+    networks:
+      proxy:
+        aliases: [skribbl-ws]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: proxy
